@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Numerical Differentiation Calculator (AJAX)</title>
+
+    <!-- Inline CSS for styling -->
+    <style>
+        /* Reset and basic styles */
+        * {
+          box-sizing: border-box;
+        }
+        body, html {
+          margin: 0;
+          padding: 0;
+          min-height: 100vh;
+          font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+          background: linear-gradient(135deg, #74ebd5 0%, #ACB6E5 100%);
+          color: #333;
+          text-align: center;
+        }
+
+        /* Center container horizontally and top/bottom margin */
+        .container {
+          background: #fff;
+          padding: 30px 40px;
+          border-radius: 12px;
+          box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+          width: 100%;
+          max-width: 480px;
+          margin: 48px auto 40px auto;
+          text-align: left;
+        }
+
+        h1 {
+          margin-bottom: 25px;
+          color: #2980b9;
+          font-weight: 700;
+          font-size: 2rem;
+          user-select: none;
+          text-align: center;
+        }
+
+        form {
+          display: flex;
+          flex-direction: column;
+          align-items: stretch;
+        }
+
+        label {
+          font-weight: 600;
+          margin-top: 15px;
+          font-size: 1rem;
+          color: #555;
+        }
+
+        /* Input fields and select */
+        input[type="text"],
+        input[type="number"],
+        select {
+          width: 100%;
+          padding: 10px 14px;
+          margin-top: 6px;
+          border: 1.8px solid #ccc;
+          border-radius: 6px;
+          font-size: 1rem;
+          transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        input[type="text"]:focus,
+        input[type="number"]:focus,
+        select:focus {
+          border-color: #2980b9;
+          box-shadow: 0 0 8px rgba(41, 128, 185, 0.4);
+          outline: none;
+        }
+
+        /* Small note below function input */
+        small {
+          color: #666;
+          font-size: 0.8rem;
+          margin-top: 5px;
+          display: block;
+          font-family: monospace;
+          user-select: text;
+        }
+
+        /* Submit and download buttons */
+        button {
+          margin-top: 25px;
+          padding: 14px 0;
+          background-color: #2980b9;
+          color: white;
+          font-weight: 700;
+          font-size: 1.15rem;
+          border: none;
+          border-radius: 8px;
+          cursor: pointer;
+          transition: background-color 0.3s ease;
+          user-select: none;
+        }
+
+        button:hover,
+        button:focus {
+          background-color: #2471a3;
+          outline: none;
+        }
+
+        /* Buttons container for layout */
+        .buttons-row {
+          display: flex;
+          gap: 1rem;
+          flex-wrap: wrap;
+          justify-content: flex-start;
+        }
+
+        button#downloadBtn {
+          background-color: #45a049;
+        }
+        button#downloadBtn:hover,
+        button#downloadBtn:focus {
+          background-color: #388e3c;
+        }
+
+        /* Error message */
+        #error {
+          color: #c0392b;
+          margin-top: 15px;
+          font-weight: 600;
+          min-height: 1.2em;
+          user-select: text;
+        }
+
+        /* Result section */
+        #resultSection {
+          margin-top: 40px;
+          text-align: center;
+          display: none; /* hidden initially */
+        }
+
+        #resultText {
+          font-weight: bold;
+          font-size: 1.3rem;
+          margin-bottom: 20px;
+          color: #2c3e50;
+          user-select: text;
+        }
+
+        /* Canvas styling */
+        #functionChart {
+          border-radius: 12px;
+          box-shadow: 0 10px 20px rgba(41, 128, 185, 0.2);
+          max-width: 100%;
+          height: auto;
+          display: block;
+          margin: 0 auto;
+        }
+    </style>
+
+    <!-- html2canvas library for screenshot -->
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+</head>
+<body>
+
+<!-- Include Header fragment (if any) -->
+<div th:replace="fragments/header :: header"></div>
+
+<div class="container">
+    <h1>Numerical Differentiation Calculator</h1>
+
+    <form id="diffForm" novalidate>
+        <label for="function">Function f(x):</label>
+        <input type="text" id="function" name="function" placeholder="e.g., x^3 + 2*x^2 - x + 5" required>
+        <small>Use <code>*</code> for multiplication, e.g., 2*x, and <code>^</code> for powers.</small>
+
+        <label for="x">Point x (where derivative is calculated):</label>
+        <input type="number" id="x" name="x" step="any" required>
+
+        <label for="h">Step size h:</label>
+        <input type="number" id="h" name="h" step="any" required>
+
+        <label for="method">Differentiation Method:</label>
+        <select id="method" name="method" required>
+            <option value="forward">Forward Difference</option>
+            <option value="backward">Backward Difference</option>
+            <option value="central">Central Difference</option>
+        </select>
+
+        <div class="buttons-row">
+            <button class="btn" type="submit" style="padding: 20px">Calculate Derivative</button>
+        </div>
+    </form>
+
+    <div id="error" role="alert" aria-live="assertive"></div>
+
+    <div id="resultSection" aria-live="polite" aria-atomic="true">
+        <div id="resultText"></div>
+        <canvas id="functionChart" width="700" height="400" role="img" aria-label="Function graph"></canvas>
+    </div>
+    <div class="buttons-row">
+        <button class="btn" type="button" id="downloadBtn" style="padding: 20px">Download</button>
+    </div>
+</div>
+
+<!-- Chart.js library -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    // Elements references
+    const form = document.getElementById('diffForm');
+    const errorDiv = document.getElementById('error');
+    const resultSection = document.getElementById('resultSection');
+    const resultText = document.getElementById('resultText');
+    const ctx = document.getElementById('functionChart').getContext('2d');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const container = document.querySelector('.container');
+    const navbar = document.querySelector('nav.navbar'); // adjust as per your navbar element if any
+
+    let chart = null;
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errorDiv.textContent = '';
+      resultSection.style.display = 'none';
+
+      const data = {
+        function: form.function.value.trim(),
+        x: parseFloat(form.x.value),
+        h: parseFloat(form.h.value),
+        method: form.method.value
+      };
+
+      try {
+        const response = await fetch('/api/calculate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+
+        const json = await response.json();
+
+        if (!response.ok) {
+          errorDiv.textContent = json.error || 'Error occurred';
+          return;
+        }
+
+        resultText.textContent = `Estimated derivative at x = ${data.x}: ${json.estimatedDerivative.toFixed(6)}`;
+        resultSection.style.display = 'block';
+
+        if (chart) {
+          chart.destroy();
+        }
+
+        chart = new Chart(ctx, {
+          type: 'line',
+          data: {
+            labels: json.xValues,
+            datasets: [{
+              label: 'f(x)',
+              data: json.yValues,
+              borderColor: 'rgba(54, 162, 235, 0.8)',
+              backgroundColor: 'rgba(54, 162, 235, 0.3)',
+              fill: true,
+              tension: 0.2,
+              pointRadius: 0
+            }]
+          },
+          options: {
+            responsive: true,
+            scales: {
+              x: {
+                title: { display: true, text: 'x' }
+              },
+              y: {
+                title: { display: true, text: 'f(x)' }
+              }
+            }
+          }
+        });
+
+      } catch (error) {
+        errorDiv.textContent = 'Network or server error.';
+      }
+    });
+
+    downloadBtn.addEventListener('click', () => {
+  // Hide navbar if present
+  if (navbar) {
+    navbar.style.display = 'none';
+  }
+
+  // Hide all buttons or elements you want to exclude BEFORE screenshot
+  const toHide = document.querySelectorAll('.btn');
+  toHide.forEach(el => el.style.display = 'none');
+
+  // Now capture screenshot
+  html2canvas(container).then(canvas => {
+    // Restore navbar and hidden elements AFTER capture
+    if (navbar) {
+      navbar.style.display = '';
+    }
+    toHide.forEach(el => el.style.display = '');
+
+    // Trigger download
+    const link = document.createElement('a');
+    link.href = canvas.toDataURL('image/png');
+    link.download = 'numerical_differentiation_calculator.png';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+
+  }).catch(err => {
+    alert('Failed to capture screenshot.');
+    if (navbar) {
+      navbar.style.display = '';
+    }
+    toHide.forEach(el => el.style.display = '');
+    console.error(err);
+  });
+});
+
+</script>
+
+</body>
+</html>

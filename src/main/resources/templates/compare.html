@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <title>Compare Numerical Differentiation Methods</title>
+  <link rel="stylesheet" th:href="@{/style.css}">
+  <style>
+    /* Page background and base typography */
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #dbeafe, #f3f4f6); /* soft blue-gray gradient */
+      color: #2c3e50;
+      margin: 0;
+      padding: 20px;
+      min-height: 100vh;
+    }
+
+    /* Container that holds all content */
+    .container {
+      max-width: 900px;
+      background: white;
+      padding: 2rem 3rem;
+      margin: 2rem auto;
+      border-radius: 10px;
+      box-shadow: 0 6px 15px rgb(0 0 0 / 0.1);
+    }
+
+    /* Main title */
+    h1 {
+      color: #2980b9;
+      margin-bottom: 1.5rem;
+      font-weight: 700;
+      font-size: 2.25rem;
+      text-align: center;
+      user-select: none;
+    }
+
+    /* Form styling */
+    form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem 2rem;
+      justify-content: space-between;
+      margin-bottom: 2rem;
+    }
+    label {
+      flex: 1 1 40%;
+      display: flex;
+      flex-direction: column;
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: #34495e;
+    }
+    input[type="text"],
+    input[type="number"],
+    select {
+      margin-top: 0.5rem;
+      padding: 10px 12px;
+      border: 1.8px solid #ccc;
+      border-radius: 6px;
+      font-size: 1rem;
+      transition: border-color 0.3s ease;
+      outline-offset: 2px;
+    }
+    input[type="text"]:focus,
+    input[type="number"]:focus,
+    select:focus {
+      border-color: #2980b9;
+      box-shadow: 0 0 5px #2980b9aa;
+    }
+
+    /* Submit button style */
+    button {
+      background-color: #2980b9;
+      color: white;
+      font-size: 1.2rem;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 7px;
+      cursor: pointer;
+      align-self: flex-end;
+      transition: background-color 0.3s ease;
+      font-weight: 700;
+      user-select: none;
+    }
+    button:hover,
+    button:focus {
+      background-color: #2471a3;
+      outline: none;
+    }
+
+    /* Error message styling */
+    [th\\:if="${error}"] {
+      color: #c0392b;
+      background: #fceae9;
+      border-left: 6px solid #c0392b;
+      padding: 12px 16px;
+      border-radius: 6px;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Results Table styling */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      box-shadow: 0 5px 15px rgb(0 0 0 / 0.05);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    thead {
+      background-color: #2980b9;
+      color: white;
+      user-select: none;
+    }
+    th, td {
+      padding: 14px 18px;
+      text-align: center;
+      font-size: 1rem;
+      border-bottom: 1px solid #ddd;
+    }
+    tbody tr:nth-child(even) {
+      background-color: #f9fbfd;
+    }
+    tbody tr:hover {
+      background-color: #d6eaf8;
+      transition: background-color 0.3s ease;
+    }
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Exact derivative row highlight */
+    tbody tr strong {
+      color: #2c3e50;
+    }
+    tbody tr:nth-last-child(1) {
+      font-weight: 700;
+      background-color: #eaf3fb;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 720px) {
+      form {
+        flex-direction: column;
+      }
+      label {
+        flex: 1 1 100%;
+      }
+      button {
+        width: 100%;
+        padding: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Include your header fragment -->
+<div th:replace="fragments/header :: header"></div>
+
+<div class="container">
+  <h1>Compare Numerical Differentiation Methods</h1>
+
+  <form th:action="@{/compare}" th:object="${inputForm}" method="post" autocomplete="off" novalidate>
+    <label>Function f(x):
+      <input type="text" th:field="*{function}" placeholder="e.g., x^3 + 2*x^2 - x + 5" required autocomplete="off" />
+    </label>
+
+    <label>Point x:
+      <input type="number" th:field="*{x}" step="any" required />
+    </label>
+
+    <label>Step size h:
+      <input type="number" th:field="*{h}" step="any" min="0" required />
+    </label>
+
+    <label>Exact derivative (optional):
+      <input type="text" th:field="*{exactDerivative}" placeholder="e.g., 3*x^2 + 4*x - 1" autocomplete="off" />
+    </label>
+
+    <button type="submit" aria-label="Compare Numerical Differentiation Methods">Compare</button>
+  </form>
+
+  <div th:if="${error}" th:text="${error}"></div>
+
+  <div th:if="${results != null}">
+    <h2>Results at x = <span th:text="${inputForm.x}"></span></h2>
+
+    <table role="grid" aria-describedby="table-description" cellspacing="0" cellpadding="8" border="0">
+      <caption id="table-description" style="text-align:left; padding-bottom: 0.5rem;">
+        Comparison of derivative estimates and errors (%)
+      </caption>
+      <thead>
+      <tr>
+        <th scope="col">Method</th>
+        <th scope="col">Estimated Derivative</th>
+        <th scope="col" th:if="${results['exact'] != null}">Error (%)</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr>
+        <td>Forward Difference</td>
+        <td th:text="${#numbers.formatDecimal(results['forward'], 1, 'COMMA', 6, 'POINT')}"></td>
+        <td th:if="${results['exact'] != null}"
+            th:text="${#numbers.formatDecimal(results['forwardError'], 1, 'COMMA', 2, 'POINT')} + '%'"></td>
+      </tr>
+      <tr>
+        <td>Backward Difference</td>
+        <td th:text="${#numbers.formatDecimal(results['backward'], 1, 'COMMA', 6, 'POINT')}"></td>
+        <td th:if="${results['exact'] != null}"
+            th:text="${#numbers.formatDecimal(results['backwardError'], 1, 'COMMA', 2, 'POINT')} + '%'"></td>
+      </tr>
+      <tr>
+        <td>Central Difference</td>
+        <td th:text="${#numbers.formatDecimal(results['central'], 1, 'COMMA', 6, 'POINT')}"></td>
+        <td th:if="${results['exact'] != null}"
+            th:text="${#numbers.formatDecimal(results['centralError'], 1, 'COMMA', 2, 'POINT')} + '%'"></td>
+      </tr>
+      <tr th:if="${results['exact'] != null}">
+        <td><strong>Exact Derivative</strong></td>
+        <td th:text="${#numbers.formatDecimal(results['exact'], 1, 'COMMA', 6, 'POINT')}"></td>
+        <td>-</td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>About & Tutorials | EazySchool Numerical Differentiation</title>
+  <link rel="stylesheet" th:href="@{/style.css}">
+  <style>
+    body {
+      min-height: 100vh;
+      background: linear-gradient(120deg, #f1fcff 0%, #ffe2f7 100%);
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      color: #333;
+    }
+    .container {
+      max-width: 850px;
+      margin: 48px auto 32px auto;
+      background: rgba(255,255,255,0.93);
+      border-radius: 14px;
+      padding: 48px 37px 32px 37px;
+      box-shadow: 0 4px 22px rgba(130,80,220,0.10), 0 1px 4px rgba(80,90,160,0.05);
+    }
+    h1 {
+      color: #2980b9;
+      margin-bottom: 1.2rem;
+      text-align: center;
+      font-size: 2.1rem;
+      font-weight: 800;
+      letter-spacing: -1px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+    h1 .icon-main {
+      font-size: 2.4rem;
+      vertical-align: middle;
+      margin-right: 6px;
+    }
+    h2 {
+      margin-top: 2.5rem;
+      color: #6c63ff;
+      letter-spacing: 0.01em;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 1.25rem;
+    }
+    h2 .icon-sec {
+      font-size: 1.5rem;
+    }
+    ol, ul {
+      margin-left: 2.1rem;
+      line-height: 1.7;
+      font-size: 1.06rem;
+      padding-left: 0.7rem;
+    }
+    li {
+      margin-bottom: 0.33em;
+    }
+    .step-badge {
+      display: inline-block;
+      background: #eaf6fd;
+      color: #2980b9;
+      border-radius: 100px;
+      font-weight: bold;
+      padding: 4px 14px 4px 10px;
+      margin-right: 7px;
+      box-shadow: 0 1px 5px #98dafd18;
+      font-size: 1rem;
+      vertical-align: middle;
+    }
+    .feature-icon {
+      color: #fd9843;
+      margin-right: 7px;
+      font-size: 1.2rem;
+    }
+    .application-icon {
+      margin-right: 7px;
+      font-size: 1rem;
+      color: #5fa8d3;
+    }
+    @media (max-width: 700px) {
+      .container { padding: 16px 0.9rem 18px 0.9rem; }
+      h1 { font-size: 1.5rem; }
+      h2 { font-size: 1.05rem; }
+    }
+  </style>
+</head>
+<body>
+<div th:replace="fragments/header :: header"></div>
+
+<div class="container">
+  <h1><span class="icon-main">📘</span>About EazySchool Numerical Differentiation Tool</h1>
+  <p>
+    This intuitive, web-based tool helps you learn and perform numerical differentiation using Forward, Backward, and Central Difference methods.<br>
+    <span style="display:inline-block;margin-top:4px;">Follow the tutorials below to maximize your learning and usage experience!</span>
+  </p>
+
+  <h2><span class="icon-sec">🚀</span>Getting Started: Step-by-Step Tutorial</h2>
+  <ol>
+    <li><span class="step-badge">1️⃣</span><strong>Enter a mathematical function</strong><br>
+      Input a function of <code>x</code> in the function textbox.<br>
+      <em style="font-size:0.95em;">(Use <code>*</code> for multiplication and <code>^</code> for powers.)</em>
+      <br><span style="color:#2980b9;"><b>Example:</b></span> <code>x^3 + 2*x^2 - x + 5</code>
+    </li>
+    <li><span class="step-badge">2️⃣</span><strong>Choose the point of differentiation (<code>x</code>)</strong><br>
+      Enter the value of <code>x</code> where you want the derivative.
+    </li>
+    <li><span class="step-badge">3️⃣</span><strong>Set the step size (<code>h</code>)</strong><br>
+      Pick a small positive value (like <b>0.01</b>).<br>
+      <em style="color:#8e44ad;font-size:0.95em;">Smaller <code>h</code> gives better accuracy, but too-small can cause rounding errors.</em>
+    </li>
+    <li><span class="step-badge">4️⃣</span><strong>Select your method</strong><br>
+      Choose between:
+      <ul style="margin-top:0.3em">
+        <li><span class="feature-icon">➡️</span><strong>Forward Difference:</strong> Uses <code>x</code> &amp; <code>x+h</code>.</li>
+        <li><span class="feature-icon">⬅️</span><strong>Backward Difference:</strong> Uses <code>x</code> &amp; <code>x-h</code>.</li>
+        <li><span class="feature-icon">🔀</span><strong>Central Difference:</strong> Uses both sides; generally most accurate.</li>
+      </ul>
+    </li>
+    <li><span class="step-badge">5️⃣</span><strong>Click 'Calculate'</strong><br>
+      The derivative and graph will appear in seconds!
+    </li>
+  </ol>
+
+  <h2><span class="icon-sec">✨</span>Additional Features</h2>
+  <ul>
+    <li><span class="feature-icon">📊</span>Compare all three methods side-by-side for accuracy.</li>
+    <li><span class="feature-icon">🖼️</span>Visualize the function curve near your chosen point.</li>
+    <li><span class="feature-icon">📖</span><b>Theory page:</b> Learn the math background for every method.</li>
+  </ul>
+
+  <h2><span class="icon-sec">💡</span>Practical Applications</h2>
+  <ul>
+    <li><span class="application-icon">⚡</span>Engineering: signal processing, control design.</li>
+    <li><span class="application-icon">🔬</span>Science: derivative estimates from experiment or simulation.</li>
+    <li><span class="application-icon">💹</span>Finance: rates of change in stock or pricing models.</li>
+    <li><span class="application-icon">📚</span>Education: demonstrate and practice numerical differentiation topics!</li>
+    <li><span class="feature-icon">⬇️</span>Download your results and charts for future reference or sharing.</li>
+  </ul>
+</div>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Numerical Differentiation Result</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 2rem;
+            background-color: #f5f5f5;
+        }
+        h1 {
+            color: #333;
+        }
+        .result-box {
+            background: #fff;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            box-shadow: 0 0 8px rgba(0,0,0,0.1);
+        }
+        canvas {
+            margin-top: 2rem;
+        }
+        .back-link {
+            display: inline-block;
+            margin-top: 1rem;
+            text-decoration: none;
+            color: #007bff;
+        }
+    </style>
+</head>
+<body>
+<div th:replace="fragments/header :: header"></div>
+<div class="result-box">
+    <h1>Numerical Differentiation Result</h1>
+
+    <h3>Function: <code th:text="${input.function}"></code></h3>
+    <h3>Method: <span th:text="${input.method}"></span></h3>
+    <h3>Estimated derivative at x = <span th:text="${input.x}"></span>:
+        <span th:text="${#numbers.formatDecimal(result)}"></span>
+    </h3>
+
+    <a class="back-link" href="/" th:href="@{/}">← Go back</a>
+
+    <canvas id="functionChart" width="800" height="400"></canvas>
+</div>
+
+<script th:inline="javascript">
+    const xValues = [[${xValues}]];
+    const yValues = [[${yValues}]];
+
+    const ctx = document.getElementById('functionChart').getContext('2d');
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: xValues,
+            datasets: [{
+                label: 'f(x)',
+                data: yValues,
+                borderColor: 'blue',
+                backgroundColor: 'rgba(0, 123, 255, 0.2)',
+                fill: true,
+                tension: 0.2
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                x: {
+                    title: {
+                        display: true,
+                        text: 'x'
+                    }
+                },
+                y: {
+                    title: {
+                        display: true,
+                        text: 'f(x)'
+                    }
+                }
+            }
+        }
+    });
+</script>
+</body>
+</html>

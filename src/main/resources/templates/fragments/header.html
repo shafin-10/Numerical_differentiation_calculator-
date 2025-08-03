@@ -1,0 +1,135 @@
+<!-- src/main/resources/templates/fragments/header.html -->
+<div th:fragment="header">
+  <style>
+    /* Navbar container and background */
+    .navbar {
+      background: linear-gradient(135deg, #2980b9 0%, #1c5980 100%);
+      padding: 14px 0;
+      position: sticky;
+      top: 0;
+      z-index: 1100;
+      box-shadow: 0 4px 15px rgba(41, 128, 185, 0.35);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      transition: background-color 0.3s ease;
+    }
+
+    .navbar-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 28px;
+    }
+
+    /* Brand styling with hover effect */
+    .navbar-brand {
+      font-size: 1.9rem;
+      font-weight: 900;
+      color: white;
+      text-decoration: none;
+      letter-spacing: 2px;
+      user-select: none;
+      cursor: default;
+      text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.3);
+      transition: color 0.4s ease;
+    }
+    /* subtle glow on brand on hover */
+    .navbar-brand:hover {
+      color: #a2d2ff;
+      text-shadow: 0 0 12px #a2d2ff, 0 0 18px #a2d2ff;
+    }
+
+    /* Navigation menu */
+    .navbar-menu {
+      list-style: none;
+      display: flex;
+      gap: 30px;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    .navbar-menu li {
+      position: relative;
+    }
+
+    /* Links styling */
+    .navbar-menu a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.12rem;
+      padding: 9px 18px;
+      border-radius: 6px;
+      transition:
+        background-color 0.25s ease,
+        transform 0.15s ease,
+        box-shadow 0.25s ease,
+        color 0.25s ease;
+      display: inline-block;
+      box-shadow: 0 0 0 transparent;
+      user-select: none;
+    }
+
+    /* Hover/Focus Effects */
+    .navbar-menu a:hover,
+    .navbar-menu a:focus {
+      background-color: #1476cc;
+      box-shadow:
+        0 0 8px #47a7ff,
+        0 0 15px #479dff55;
+      color: #eaf6ff;
+      transform: translateY(-2px) scale(1.05);
+      outline: none;
+    }
+
+    /* Active Page Placeholder (optional) */
+    .navbar-menu a.active,
+    .navbar-menu a[aria-current="page"] {
+      background-color: #1a5a86;
+      color: #cce8ff;
+      box-shadow:
+        0 0 12px #4db1ffaa,
+        0 0 20px #4db1ff55;
+      cursor: default;
+      transform: none;
+    }
+
+    /* Responsive */
+    @media (max-width: 720px) {
+      .navbar-container {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 0 16px;
+      }
+      .navbar-menu {
+        flex-direction: column;
+        gap: 16px;
+        width: 100%;
+        margin-top: 12px;
+      }
+      .navbar-brand {
+        font-size: 1.7rem;
+        margin-bottom: 8px;
+      }
+      .navbar-menu a {
+        padding: 10px 12px;
+        font-size: 1.1rem;
+      }
+    }
+  </style>
+
+  <nav class="navbar" role="navigation" aria-label="Main Navigation">
+    <div class="navbar-container">
+      <a class="navbar-brand" tabindex="-1">Numerical Differentiation</a>
+      <ul class="navbar-menu">
+        <li><a th:href="@{/api/}" role="link">Home</a></li>
+        <li><a th:href="@{/api/calculate}" role="link">Calculate</a></li>
+        <li><a th:href="@{/theory}" role="link">Theory</a></li>
+        <li><a th:href="@{/compare}" role="link">Compare</a></li>
+        <li><a th:href="@{/about}" role="link">About</a></li>
+      </ul>
+    </div>
+  </nav>
+</div>

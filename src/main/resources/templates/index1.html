@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <title>Welcome to EazySchool Numerical Differentiation</title>
+  <link rel="stylesheet" th:href="@{/style.css}" />
+  <style>
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(-45deg, #97e9fa 0%, #c4a9e6 47%, #ffd6e6 100%);
+      background-size: 400% 400%;
+      animation: glamGradient 12s ease infinite;
+    }
+    @keyframes glamGradient {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+    main {
+      flex: 1;
+      max-width: 640px;
+      margin: 6rem auto 3rem;
+      padding: 3rem 2.5rem 2.5rem 2.5rem;
+      background: rgba(255,255,255,0.83);
+      border-radius: 18px;
+      box-shadow: 0 10px 40px 0 rgba(90,120,200,0.16), 0 2px 6px 0 rgba(41,90,150,0.05);
+      text-align: center;
+      backdrop-filter: blur(6px);
+    }
+    h1 {
+      font-size: 2.7rem;
+      margin-bottom: 1.2rem;
+      background: linear-gradient(90deg,#2297e4 25%,#9b6fd7 60%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-weight: 800;
+      letter-spacing: -1.2px;
+      user-select: none;
+    }
+    p.lead {
+      font-size: 1.19rem;
+      margin-bottom: 2.6rem;
+      line-height: 1.6;
+      color: #364154;
+    }
+    a.cta-button {
+      display: inline-block;
+      padding: 15px 38px;
+      font-size: 1.2rem;
+      border-radius: 8px;
+      background: linear-gradient(93deg,#2980b9 60%,#64b3f4 100%);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      box-shadow: 0 6px 18px rgba(41, 128, 185, 0.18);
+      transition: background 0.3s cubic-bezier(.42,0,.58,1), box-shadow 0.25s;
+      border: none;
+      outline: none;
+      margin-top: 0.5rem;
+      cursor: pointer;
+      letter-spacing: 0.04em;
+      filter: drop-shadow(0 2px 8px rgba(41,128,185,0.09));
+    }
+    a.cta-button:hover,
+    a.cta-button:focus {
+      background: linear-gradient(92deg,#2471a3 60%,#8fd0ff 100%);
+      box-shadow: 0 6px 26px rgba(41,128,185,0.30);
+      color: #f9f9fb;
+      text-decoration: none;
+    }
+    @media (max-width: 700px) {
+      main {
+        max-width: 95vw;
+        padding: 1.6rem 0.9rem;
+        margin: 2.2rem 0.6rem;
+      }
+      h1 {
+        font-size: 2.1rem;
+      }
+      p.lead { font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div th:replace="fragments/header :: header"></div>
+<main>
+  <h1>Welcome to <span style="white-space: nowrap;">Numerical Differentiation Calculator</span></h1>
+  <p class="lead">
+    Explore modern numerical differentiation methods like Forward, Backward, and Central Difference.
+    Calculate derivatives instantly and understand the math, visually and interactively.<br><br>
+    Built for learning, teaching, and practical computations—get started now!
+  </p>
+  <a class="cta-button" th:href="@{/api/calculate}" role="button">Go to Calculator</a>
+</main>
+<!-- Optionally, add a footer fragment -->
+<!-- <div th:replace="fragments/footer :: footer"></div> -->
+
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Theory of Numerical Differentiation</title>
+  <link rel="stylesheet" th:href="@{/style.css}">
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script id="MathJax-script" async
+          src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      color: #2c3e50;
+      background: linear-gradient(-35deg, #f1fcff 0%, #e7d8fb 60%, #ffdcee 100%);
+    }
+    .container {
+      max-width: 880px;
+      margin: 48px auto;
+      background: rgba(255,255,255,0.92);
+      border-radius: 14px;
+      padding: 42px 36px 32px 36px;
+      box-shadow: 0 6px 30px rgba(83,115,168,0.13), 0 1.5px 9px rgba(120,50,180,0.04);
+    }
+    h1 {
+      color: #2980b9;
+      font-size: 2.3rem;
+      margin-bottom: 2.1rem;
+      font-weight: 800;
+      text-align: center;
+      text-shadow: 0 2px 6px #dae6fa70;
+    }
+    section {
+      margin-bottom: 2.5rem;
+    }
+    .method-section {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: 2.1rem;
+      background: linear-gradient(95deg, #e3f2fd 85%, #e8defb 100%);
+      border-radius: 12px;
+      padding: 24px 24px 20px 20px;
+      box-shadow: 0 2.5px 13px #daf2fa12;
+    }
+    .method-icon {
+      font-size: 2.4rem;
+      margin-right: 22px;
+      margin-top: 4px;
+      flex-shrink: 0;
+      width: 48px;
+      text-align: center;
+    }
+    .method-content {
+      flex: 1;
+    }
+    .forward { border-left: 6px solid #6dd5fa; }
+    .backward { border-left: 6px solid #a099f5; }
+    .central { border-left: 6px solid #ffc273; }
+
+    .method-content h3 {
+      margin: 0 0 7px 0;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #2e80c7;
+      letter-spacing: 0.02em;
+    }
+    .method-content p {
+      font-size: 1rem;
+      margin-bottom: 0.7em;
+    }
+    .method-formula {
+      background: #f4f7f9;
+      padding: 11px 15px;
+      border-radius: 6px;
+      margin-bottom: 0.6em;
+      box-shadow: 0 1px 3.5px #e4e9f4bb;
+      overflow-x: auto;
+      font-size: 1.04rem;
+      color: #273c52;
+    }
+    @media (max-width: 700px) {
+      .container { padding: 16px 5vw 18px 5vw; }
+      .method-section { flex-direction: column; padding: 13px 12px 10px 12px;}
+      .method-icon { margin: 0 0 10px 0;}
+    }
+  </style>
+</head>
+<body>
+<div th:replace="fragments/header :: header"></div>
+<div class="container">
+  <h1>Numerical Differentiation: Theory & Methods</h1>
+
+  <section>
+    <h2 style="margin-bottom:1.1rem;">What Is Numerical Differentiation?</h2>
+    <p>
+      Numerical differentiation is a way to estimate the derivative of a function, especially when it's difficult or impossible to compute the derivative analytically. It’s widely used in <b>engineering</b>, <b>science</b>, <b>finance</b>, and <b>data analysis</b> to extract rates of change from observed or computed data.
+    </p>
+  </section>
+
+  <section>
+    <h2 style="margin-bottom:1.1rem;">Main Methods</h2>
+
+    <div class="method-section forward">
+      <div class="method-icon" style="color:#44b6f7;" title="Forward">&#x27A1;</div>
+      <div class="method-content">
+        <h3>Forward Difference</h3>
+        <div class="method-formula">
+          \[
+          f'(x) \approx \frac{f(x + h) - f(x)}{h}
+          \]
+        </div>
+        <p>
+          Uses the current value and the next point. Simple to compute but may have larger error, especially when <i>h</i> is not extremely small.
+        </p>
+        <ul style="margin:0 0 0.4rem 1.2rem;font-size:0.98em;">
+          <li>Advantage: Easy to implement.</li>
+          <li>Disadvantage: Lower accuracy for smooth functions vs. other methods.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="method-section backward">
+      <div class="method-icon" style="color:#876afc;" title="Backward">&#x2B05;</div>
+      <div class="method-content">
+        <h3>Backward Difference</h3>
+        <div class="method-formula">
+          \[
+          f'(x) \approx \frac{f(x) - f(x - h)}{h}
+          \]
+        </div>
+        <p>
+          Uses the current and previous value. Mostly used for boundaries or when future data isn't available.
+        </p>
+        <ul style="margin:0 0 0.4rem 1.2rem;font-size:0.98em;">
+          <li>Advantage: Works at the "end" points of data sets.</li>
+          <li>Disadvantage: Same order of accuracy as forward difference method.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="method-section central">
+      <div class="method-icon" style="color:#ffb300;" title="Central">&#x21C4;</div>
+      <div class="method-content">
+        <h3>Central Difference</h3>
+        <div class="method-formula">
+          \[
+          f'(x) \approx \frac{f(x + h) - f(x - h)}{2h}
+          \]
+        </div>
+        <p>
+          Averages values on both sides of <i>x</i>; typically provides a much more accurate estimate for smooth data.
+        </p>
+        <ul style="margin:0 0 0.4rem 1.2rem;font-size:0.98em;">
+          <li>Advantage: Higher accuracy for smooth functions.</li>
+          <li>Disadvantage: Needs data on both sides of the point.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Error & Accuracy</h2>
+    <p>
+      The accuracy of every method depends on your choice of <i>h</i> (step size). Smaller values reduce approximation error but may magnify rounding errors. The Central Difference method usually strikes the best balance for smooth functions.<br><br>
+      <b>Tip:</b> Always check the sensitivity of your result to <i>h</i> by decreasing it and observing the change in derivative estimate.
+    </p>
+  </section>
+  <section>
+    <h2>Applications</h2>
+    <ul>
+      <li><b>Physics & Engineering:</b> e.g. motion analysis, rate of reaction, signal processing</li>
+      <li><b>Finance:</b> for numerical “Greeks” and rate estimates in models</li>
+      <li><b>Computer Science:</b> gradient descent, optimization, data fitting</li>
+    </ul>
+  </section>
+</div>
+</body>
+</html>
